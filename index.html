@@ -157,7 +157,7 @@ canvas.moving,canvas.moving:active{cursor:move}
 .revisao #passos,.revisao #checar{position:absolute;display:flex;align-items:center;gap:3px;z-index:5;box-shadow:0 3px 12px #19393213;background:var(--paper);padding:4px;border:1px solid var(--line);border-radius:9px}
 #passos{left:16px;top:16px}
 #checar{right:16px;top:16px}
-.revisao #tools,.revisao #badge{display:none}
+.revisao #tools,.revisao #badge{display:none!important}
 #passos button,#checar button{padding:8px 12px;font-weight:600;font-size:13px;border-radius:6px}
 #passos button:hover,#checar button:hover{background:#edece4}
 #passos button.on,#checar #perto{background:var(--ink);color:#fff}
@@ -431,7 +431,7 @@ function detalheRevisao(){
  $('type').textContent='Levantamento 03  ·  '+(etapa+1)+' / 5';
  $('eye').textContent=$('perto').textContent=inside?'Voltar ao 3D':'Por dentro';
  $('eye').onclick=visitaRevisao;
- $('caution').textContent=etapa<2?'Estimativas visuais para conferência. O trecho fixo, o vão do portão e o retorno do arco ainda precisam de medição.':'Conferir no local as alturas, os degraus, os alinhamentos da treliça e a largura das baias antes de projetar a reforma.';
+ $('caution').textContent=etapa<2?(etapa===0?'A conferir no imóvel. O modelo usa 1,43 m de painel fixo e 82 cm de vão para o portão. São estimativas.':'A conferir no imóvel. Foram estimados 9 cm entre o arco e o quarto e 22 cm de espessura de parede. O corredor resulta em 83 cm.'):'Conferir no local as alturas, os degraus, os alinhamentos da treliça e a largura das baias antes de projetar a reforma.';
 }
 $('perto').onclick=visitaRevisao;
 $('olhar').onclick=()=>modal(true);
@@ -544,7 +544,7 @@ function detail(){
 }
 function change(i){
  inside=false;mode=i;focus=-1;el.classList.toggle('revisao',i===7);
- if(i!==7&&location.hash&&location.hash!=='#claraboia'){try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
+ if(i!==7&&location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
  el.classList.toggle('telhado',i===6);ajustarComparacao(0);$('nomes').textContent=i===6?'Indicações':'Ambientes';
  if(nav.children[i])nav.children[i].scrollIntoView({block:'nearest',inline:'nearest'});[...nav.children].forEach((e,j)=>e.classList.toggle('active',i==j));
  $('cut').checked=i<2;$('roofs').checked=[2,5,6].includes(i);$('walls').checked=i===5;
